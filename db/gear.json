@@ -1,0 +1,14 @@
+[
+  {
+    "name": "sword",
+    "damage": 12
+  },
+  {
+    "name": "shield",
+    "damage": 5
+  },
+  {
+    "name": "potion",
+    "damage": 0
+  }
+]
