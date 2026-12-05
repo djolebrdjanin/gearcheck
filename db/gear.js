@@ -1,5 +1,5 @@
 const fs = require(`fs`);
-const FILE = __dirname + `/gear.json;`;
+const FILE = __dirname + `/gear.json`;
 
 function load() {
   if (!fs.existsSync(FILE)) return [];

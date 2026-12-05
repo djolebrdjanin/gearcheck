@@ -1,41 +1,38 @@
-const http = require(`http`);
-const gear = require(`../db/gear`);
+const express = require("express");
+const gear = require("../db/gear");
 
-const routes = {
-  "/": "GearCheck home",
-  "/about": "GearCheck, by Tonton Georges. Learning project.",
-};
+const app = express();
 
-const server = http.createServer((request, response) => {
+app.use((request, response, next) => {
   console.log("Request:", request.method, request.url);
+  next();
+});
 
-  if (request.url === "/gear") {
-    response.setHeader("Content-Type", "application/json");
-    response.end(JSON.stringify(gear.list(), null, 2));
-    return;
-  }
+app.get("/", (request, response) => {
+  response.send("GearCheck home");
+});
 
-  if (request.url === "/sword") {
-    const item = gear.find("sword");
-    if (item) {
-      response.setHeader("Content-Type", "application/json");
-      response.end(JSON.stringify(item, null, 2));
-    } else {
-      response.statusCode = 404;
-      response.end("Item not found");
-    }
-    return;
-  }
+app.get("/about", (request, response) => {
+  response.send("GearCheck, by Tonton Georges. Learning project.");
+});
 
-  const content = routes[request.url];
-  if (content) {
-    response.end(content);
+app.get("/gear", (request, response) => {
+  response.json(gear.list());
+});
+
+app.get("/sword", (request, response) => {
+  const item = gear.find("sword");
+  if (item) {
+    response.json(item);
   } else {
-    response.statusCode = 404;
-    response.end("Not found");
+    response.status(404).send("Item not found");
   }
 });
 
-server.listen(3000, () => {
+app.use((request, response) => {
+  response.status(404).send("Not found");
+});
+
+app.listen(3000, () => {
   console.log("Server listening on http://localhost:3000");
 });
