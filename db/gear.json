@@ -10,5 +10,9 @@
   {
     "name": "potion",
     "damage": 0
+  },
+  {
+    "name": "axe",
+    "damage": 9
   }
 ]
