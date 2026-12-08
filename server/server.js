@@ -22,8 +22,8 @@ app.get("/gear", (request, response) => {
   response.json(gear.list());
 });
 
-app.get("/sword", (request, response) => {
-  const item = gear.find("sword");
+app.get("/gear/:name", (request, response) => {
+  const item = gear.find(request.params.name);
   if (item) {
     response.json(item);
   } else {
